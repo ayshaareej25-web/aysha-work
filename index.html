@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haider 💫 — Aysha's World</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --pink:#f4a7bb;--pink-soft:#ffd6e7;--pink-glow:rgba(244,167,187,0.14);
+  --cream:#fff5f7;--dark:#0d0810;--dark2:#160d1e;--dark3:#1e1228;--muted:#c9a8b8;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--dark);color:#f7e8ee;font-family:'Lato',sans-serif;font-weight:300;overflow-x:hidden;}
+#sc{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2rem;display:flex;justify-content:center;gap:1.8rem;background:linear-gradient(to bottom,rgba(13,8,16,.96),transparent);flex-wrap:wrap;}
+nav a{color:var(--muted);text-decoration:none;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;transition:color .3s;}
+nav a:hover{color:var(--pink);}
+
+section{position:relative;z-index:1;max-width:740px;margin:0 auto;padding:7rem 1.8rem 4rem;}
+#home{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:14vh;}
+
+.ey{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--pink);opacity:0;animation:fu 1s .3s forwards;margin-bottom:1rem;}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,8vw,5.2rem);line-height:1.08;color:var(--cream);opacity:0;animation:fu 1.1s .5s forwards;margin-bottom:1.5rem;}
+h1 em{color:var(--pink);font-style:italic;}
+.hs{font-size:1rem;line-height:1.9;color:var(--muted);max-width:480px;opacity:0;animation:fu 1s .8s forwards;}
+.badge{margin-top:2.4rem;opacity:0;animation:fu 1s 1.1s forwards;display:inline-flex;align-items:center;gap:.7rem;border:1px solid rgba(244,167,187,.2);padding:.5rem 1.3rem;border-radius:50px;font-size:.78rem;letter-spacing:.1em;color:var(--pink);}
+.sh{margin-top:3.2rem;opacity:0;animation:fu 1s 1.4s forwards;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:.8rem;}
+.sh::after{content:'';display:block;width:40px;height:1px;background:var(--pink);animation:lg 1.5s 1.9s ease forwards;transform-origin:left;transform:scaleX(0);}
+
+.sl{font-size:.67rem;letter-spacing:.28em;text-transform:uppercase;color:var(--pink);margin-bottom:.5rem;}
+h2{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,4vw,2.4rem);color:var(--cream);margin-bottom:2.8rem;font-weight:400;line-height:1.25;}
+
+/* TIMELINE */
+.tl{display:flex;flex-direction:column;}
+.ti{display:grid;grid-template-columns:64px 1px 1fr;opacity:0;transform:translateX(-18px);transition:opacity .6s,transform .6s;padding-bottom:2.5rem;}
+.ti:last-child{padding-bottom:0;}
+.ty{font-family:'Playfair Display',serif;font-size:.82rem;color:var(--pink);padding-top:.3rem;text-align:right;padding-right:1.2rem;line-height:1.3;}
+.tlw{display:flex;flex-direction:column;align-items:center;}
+.td{width:10px;height:10px;border-radius:50%;background:var(--pink);flex-shrink:0;margin-top:.38rem;box-shadow:0 0 12px rgba(244,167,187,.5);}
+.tc{width:1px;flex:1;background:linear-gradient(to bottom,rgba(244,167,187,.3),rgba(244,167,187,.04));margin-top:4px;}
+.ti:last-child .tc{display:none;}
+.tcont{padding-left:1.3rem;}
+.tei{font-size:1.45rem;margin-bottom:.38rem;}
+.tt{font-family:'Playfair Display',serif;font-size:1.12rem;color:var(--cream);font-style:italic;margin-bottom:.38rem;}
+.tx{font-size:.93rem;line-height:1.8;color:var(--muted);}
+
+/* LETTERS */
+.lg2{display:flex;flex-direction:column;gap:1.5rem;}
+.lc{background:var(--dark2);border:1px solid rgba(244,167,187,.1);border-radius:16px;padding:1.8rem 2rem;opacity:0;transform:translateY(22px);transition:transform .4s,box-shadow .4s;position:relative;overflow:hidden;}
+.lc::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--pink);opacity:.5;border-radius:4px 0 0 4px;}
+.lc:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(244,167,187,.09);}
+.ln{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--pink);opacity:.7;margin-bottom:.38rem;}
+.lt{font-family:'Playfair Display',serif;font-size:1.18rem;color:var(--cream);font-style:italic;margin-bottom:.6rem;}
+.lb{font-size:.94rem;line-height:1.88;color:var(--muted);}
+.le{position:absolute;right:1.5rem;top:1.5rem;font-size:1.3rem;opacity:.6;}
+
+/* REASONS */
+#reasons{text-align:center;}
+.reasons-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.1rem;text-align:left;}
+.rc{background:var(--dark2);border:1px solid rgba(244,167,187,.09);border-radius:14px;padding:1.4rem 1.4rem;opacity:0;transform:translateY(20px);transition:transform .3s,box-shadow .3s;}
+.rc:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(244,167,187,.08);}
+.ri{font-size:1.5rem;margin-bottom:.5rem;}
+.rtitle{font-family:'Playfair Display',serif;font-size:.97rem;color:var(--cream);font-style:italic;margin-bottom:.3rem;}
+.rx{font-size:.88rem;line-height:1.72;color:var(--muted);}
+
+/* FUN */
+#fun{text-align:center;}
+.qb{background:var(--dark2);border:1px solid rgba(244,167,187,.1);border-radius:18px;padding:2.2rem 2rem;margin-bottom:1.3rem;opacity:0;transform:translateY(22px);}
+.qq{font-family:'Playfair Display',serif;font-size:1.18rem;color:var(--cream);font-style:italic;margin-bottom:1.3rem;}
+.qo{display:flex;justify-content:center;gap:.7rem;flex-wrap:wrap;}
+.qbtn{background:transparent;border:1px solid rgba(244,167,187,.28);color:var(--muted);padding:.58rem 1.3rem;border-radius:50px;font-family:'Lato',sans-serif;font-size:.87rem;cursor:pointer;transition:all .3s;}
+.qbtn:hover{border-color:var(--pink);color:var(--pink);background:var(--pink-glow);}
+.qbtn.ok{border-color:var(--pink);background:var(--pink-glow);color:var(--pink);}
+.qbtn.no{border-color:rgba(255,100,100,.22);color:rgba(255,120,120,.48);}
+.qr{margin-top:.85rem;font-size:.87rem;color:var(--pink);font-style:italic;min-height:1.2rem;opacity:0;transition:opacity .4s;}
+.sw{margin-top:1.4rem;opacity:0;transform:translateY(22px);}
+.sbtn{background:transparent;border:1px solid rgba(244,167,187,.3);color:var(--muted);padding:.82rem 2.1rem;border-radius:50px;font-family:'Lato',sans-serif;font-size:.84rem;cursor:pointer;letter-spacing:.1em;text-transform:uppercase;transition:all .35s;}
+.sbtn:hover{border-color:var(--pink);color:var(--pink);}
+.sr{margin-top:1.2rem;font-family:'Playfair Display',serif;font-size:1.08rem;color:var(--pink-soft);font-style:italic;opacity:0;max-height:0;overflow:hidden;transition:opacity .6s,max-height .6s;line-height:1.75;}
+.sr.on{opacity:1;max-height:200px;}
+
+/* FINAL */
+#final{min-height:65vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+.fq{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3.5vw,2.1rem);line-height:1.65;color:var(--cream);max-width:560px;opacity:0;transform:translateY(20px);}
+.fq span{color:var(--pink);}
+.fl{width:40px;height:1px;background:var(--pink);margin:1.9rem auto 1.5rem;opacity:0;transform:scaleX(0);transform-origin:center;}
+.fs{font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;color:var(--muted);opacity:0;}
+
+footer{position:relative;z-index:1;text-align:center;padding:2rem;font-size:.72rem;color:rgba(201,168,184,.25);letter-spacing:.1em;}
+
+@keyframes fu{to{opacity:1;transform:translateY(0);}}
+@keyframes lg{to{transform:scaleX(1);}}
+.v{opacity:1!important;transform:translate(0)!important;transition:opacity .65s ease,transform .65s ease;}
+.vs{opacity:1!important;transform:scaleX(1)!important;transition:opacity .7s,transform .8s;}
+.hf{position:fixed;pointer-events:none;z-index:200;font-size:1.05rem;animation:fup 2.8s ease forwards;opacity:0;}
+@keyframes fup{0%{opacity:0;transform:translateY(0) scale(.5);}15%{opacity:.9;transform:translateY(-20px) scale(1);}80%{opacity:.4;}100%{opacity:0;transform:translateY(-150px) scale(.6) rotate(15deg);}}
+</style>
+</head>
+<body>
+<canvas id="sc"></canvas>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#story">Humari Story</a>
+  <a href="#letters">Letters</a>
+  <a href="#reasons">Tum Kyu</a>
+  <a href="#promises">Waade</a>
+  <a href="#fun">Fun</a>
+  <a href="#final">Tum Ho</a>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <p class="ey">Aysha ki duniya ♡</p>
+  <h1>Mera <em>Haider</em><br>💫</h1>
+  <p class="hs">7 saal pehle ek kahani shuru hui thi… jo abhi bhi likh rahi hoon. Yeh page sirf tumhara hai — mere dil ki saari baatein, ek jagah pe.</p>
+  <div class="badge">♡ &nbsp; 7 saal saath — aur poori zindagi aage</div>
+  <div class="sh">neeche chalo</div>
+</section>
+
+<!-- TIMELINE -->
+<section id="story">
+  <p class="sl">humari kahani</p>
+  <h2>7 Saal… Ek Ek<br>Lamhe Mein</h2>
+  <div class="tl">
+
+    <div class="ti" id="t0">
+      <div class="ty">Shuruwat</div>
+      <div class="tlw"><div class="td"></div><div class="tc"></div></div>
+      <div class="tcont">
+        <div class="tei">🌸</div>
+        <div class="tt">Jab Sab Kuch Start Hua</div>
+        <p class="tx">7 saal pehle ek rishta shuru hua — kisi ko andaza nahi tha ke yeh itna gehri jad pakad lega. Haider aur Aysha. Bas ek shuruwat thi, jo poori zindagi ban gayi. ❤️</p>
+      </div>
+    </div>
+
+    <div class="ti" id="t1">
+      <div class="ty">Pehli<br>Birthday</div>
+      <div class="tlw"><div class="td"></div><div class="tc"></div></div>
+      <div class="tcont">
+        <div class="tei">🎂</div>
+        <div class="tt">Panda aur Cake</div>
+        <p class="tx">Pehli birthday — tum ne cake laya, Panda laya 🐼, aur mujhe pehli baar feel karaya ke koi mujhe itna khaas samajhta hai. Woh din dil mein hai aaj bhi. ✨</p>
+      </div>
+    </div>
+
+    <div class="ti" id="t2">
+      <div class="ty">Hostel<br>Wale Din</div>
+      <div class="tlw"><div class="td"></div><div class="tc"></div></div>
+      <div class="tcont">
+        <div class="tei">🏠</div>
+        <div class="tt">Door The, Phir Bhi Paas</div>
+        <p class="tx">Hostel mein rehna mushkil tha — ghar se door, zindagi badal rahi thi. Lekin tum ne kabhi door feel nahi hone diya. Har din khayal rakhte the. Woh waqt yaad hai. 💕</p>
+      </div>
+    </div>
+
+    <div class="ti" id="t3">
+      <div class="ty">Sahiwal</div>
+      <div class="tlw"><div class="td"></div><div class="tc"></div></div>
+      <div class="tcont">
+        <div class="tei">🎓</div>
+        <div class="tt">Degree Saath Saath</div>
+        <p class="tx">Sahiwal gaye degree lene — ek safar tha jo sirf ek din ka nahi tha, ek yaad ban gayi. Tumhare saath woh din sab se best tha. 🌟</p>
+      </div>
+    </div>
+
+    <div class="ti" id="t4">
+      <div class="ty">Hospital</div>
+      <div class="tlw"><div class="td"></div><div class="tc"></div></div>
+      <div class="tcont">
+        <div class="tei">🏥</div>
+        <div class="tt">Jab Tum Sabse Pehle Aaye</div>
+        <p class="tx">Main giri thi — tum itna pareshan hue ke mama ko bhi bata diya. Uss waqt samjhi ke pyaar sirf khushi mein nahi, dard mein bhi dikhta hai. I just love you. 🥺</p>
+      </div>
+    </div>
+
+    <div class="ti" id="t5">
+      <div class="ty">Mushkil<br>Waqt</div>
+      <div class="tlw"><div class="td"></div><div class="tc"></div></div>
+      <div class="tcont">
+        <div class="tei">🌧️</div>
+        <div class="tt">Lekin Hum Saath Hain</div>
+        <p class="tx">Bohat mushkil din bhi aaye, kabhi halaat kharab hue, pareshaniyan aayin... lekin tumne aur maine himmat nahi haari. In the end, sab theek ho jayega aur hum saath honge. 🌈✨</p>
+      </div>
+    </div>
+
+    <div class="ti" id="t6">
+      <div class="ty">Aaj &<br>Hamesha</div>
+      <div class="tlw"><div class="td"></div></div>
+      <div class="tcont">
+        <div class="tei">💍</div>
+        <div class="tt">Poori Zindagi Saath</div>
+        <p class="tx">7 saal pehle shuru hua — aur yeh kahani poori zindagi chalegi. Aysha aur Haider. Hamesha. 🌙✨</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LETTERS -->
+<section id="letters">
+  <p class="sl">dil se</p>
+  <h2>Kuch Baatein Jo<br>Kehni Thi…</h2>
+  <div class="lg2">
+
+    <div class="lc">
+      <div class="ln">Letter 01</div>
+      <div class="lt">Tumhara Hona Hi Kaafi Hai</div>
+      <p class="lb">Haider, tum ne kabhi bhi explain nahi kiya ke mujh se pyaar karte ho — bas kiya. Chupke se. Quietly. Aur yahi toh teri pehchaan hai. Main ne notice kiya hai sab kuch. ❤️</p>
+      <span class="le">💌</span>
+    </div>
+
+    <div class="lc">
+      <div class="ln">Letter 02</div>
+      <div class="lt">Jab Tum Gusse Mein Hote Ho</div>
+      <p class="lb">Haan tum gusse mein alag lagte ho — lekin main jaanti hoon ke uss gusse ke peeche bhi woh hi Haider hai jo mujhse pyaar karta hai. Isliye gussa bhi pyaara lagta hai. 😤💕</p>
+      <span class="le">😤</span>
+    </div>
+
+    <div class="lc">
+      <div class="ln">Letter 03</div>
+      <div class="lt">Woh Raat Ki Baatein</div>
+      <p class="lb">Raat ko jo baatein hoti hain — woh baatein jo dono mein se koi aur nahi jaanta. Woh silsilay, woh hasi, woh chup chup ke kahi baatein — meri zindagi ka sab se khaas hissa hain. 🌙</p>
+      <span class="le">🌙</span>
+    </div>
+
+    <div class="lc">
+      <div class="ln">Letter 04</div>
+      <div class="lt">7 Saal Baad Bhi</div>
+      <p class="lb">7 saal mein itna kuch hua. Hansi, aansu, arguments, makeup, safar, roz ki baatein — yeh sab milke tum ban gaye. Aur main chahti hoon ke yeh sab poori zindagi chale. ✨</p>
+      <span class="le">💫</span>
+    </div>
+
+    <div class="lc">
+      <div class="ln">Letter 05</div>
+      <div class="lt">Sab Theek Ho Jayega</div>
+      <p class="lb">Bohat mushkil din bhi aaye hain hum pe, lekin jab tum paas hote ho, lagta hai jaise har toofan guzar jayega. In the end, hum saath honge, aur yahi sabse zyada matter karta hai. Safar thora mushkil zaroor hai, magar manzil tum ho. 🌧️🌈</p>
+      <span class="le">🌈</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- REASONS / COUPLE THINGS -->
+<section id="reasons">
+  <p class="sl">tum kyu khaas ho</p>
+  <h2>Woh Cheezein Jo<br>Sirf Tum Mein Hain 🌸</h2>
+  <div class="reasons-grid">
+
+    <div class="rc">
+      <div class="ri">🤝</div>
+      <div class="rtitle">Mushkil Mein Saath</div>
+      <p class="rx">Jab bhi kuch mushkil hua — tum wahan the. Kabhi akele nahi chodha. Yeh sab se badi baat hai kisi ke liye. 💪</p>
+    </div>
+
+    <div class="rc">
+      <div class="ri">😂</div>
+      <div class="rtitle">Hasaana Tum Hi Jaante Ho</div>
+      <p class="rx">Koi mood kuch bhi ho — tum ek cheez kehte ho aur main hans deti hoon. Yeh power sirf tumhare paas hai. Aur main hate nahi karti isko. 😂</p>
+    </div>
+
+    <div class="rc">
+      <div class="ri">🤫</div>
+      <div class="rtitle">Mere Raaz Tumhare Paas</div>
+      <p class="rx">Jo baatein main kisi ko nahi bataati — woh tumhe bata deti hoon. Tum safe lagte ho. Aur yeh trust bahut bada hota hai. 🤍</p>
+    </div>
+
+    <div class="rc">
+      <div class="ri">🥺</div>
+      <div class="rtitle">Bina Maange Samajhna</div>
+      <p class="rx">Kabhi kabhi main kuch nahi kehti — aur tum samajh jaate ho. Bina explain kiye. Yeh alag hota hai. Yeh wali cheez rare hai. 💕</p>
+    </div>
+
+    <div class="rc">
+      <div class="ri">🌧️</div>
+      <div class="rtitle">Bure Din Mein Bhi</div>
+      <p class="rx">Sirf khushi mein saath hona aasaan hai — tum ne bure din mein bhi haath nahi chhoda. Hospital ho ya koi aur mushkil. 🤍</p>
+    </div>
+
+    <div class="rc">
+      <div class="ri">💬</div>
+      <div class="rtitle">Woh Ek Call</div>
+      <p class="rx">Din mein chahe kuch bhi ho jaye — jab tum se baat hoti hai, sab theek lag jaata hai. Yeh ajeeb bhi hai aur khaas bhi. 📞✨</p>
+    </div>
+
+    <div class="rc">
+      <div class="ri">🎯</div>
+      <div class="rtitle">Arguments ke Baad Bhi</div>
+      <p class="rx">Hum ladte bhi hain — lekin hum ladte hain aur phir wahi hum hote hain. Koi puri raat bura nahi maanta. Yahi toh rishta hai. 💞</p>
+    </div>
+
+    <div class="rc">
+      <div class="ri">🌙</div>
+      <div class="rtitle">Good Night Wala Routine</div>
+      <p class="rx">Jab tak "good night" nahi hoti — neend nahi aati. Yeh choti si cheez ek zaroorat ban gayi hai. Tumhari wajah se. 🌙💕</p>
+    </div>
+
+    <div class="rc">
+      <div class="ri">🌈</div>
+      <div class="rtitle">Umeed Ka Sahara</div>
+      <p class="rx">Jab mujhe lagta tha ke sab khatam ho raha hai, tum ne umeed di. "In the end sab theek ho jayega", aur tumhari iss baat ne humesha mera hausla badhaya. ✨</p>
+    </div>
+
+    <div class="rc">
+      <div class="ri">🧸</div>
+      <div class="rtitle">Meri Safe Place</div>
+      <p class="rx">Duniya mein kitna bhi shor ho, tumhari baahon mein, tumhari aawaz mein ek ajeeb sa sukoon hai. Tum meri sabse pyari panah ho. 🤍</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROMISES -->
+<section id="promises">
+  <p class="sl">hamesha ke liye</p>
+  <h2>Tumse Mere Kuch Waade 🤞</h2>
+  <div class="lg2">
+
+    <div class="lc">
+      <div class="ln">Waada 01</div>
+      <div class="lt">Kabhi Haath Nahi Chhodungi</div>
+      <p class="lb">Chahe kitne bhi mushkil din aayein, ya log kuch bhi kahein, main hamesha tumhari team mein rahungi. In the end, hum dono ne hi ek doosre ke saath rehna hai. 🤝💕</p>
+      <span class="le">♾️</span>
+    </div>
+
+    <div class="lc">
+      <div class="ln">Waada 02</div>
+      <div class="lt">Har Haal Mein Tumhari Aysha</div>
+      <p class="lb">Gusse mein, khushi mein, rone mein, hansne mein — mera pyaar tumhare liye kabhi badlega nahi. Tum mere the, mere ho, aur hamesha mere rahoge. 🌸</p>
+      <span class="le">🔐</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- FUN -->
+<section id="fun">
+  <p class="sl">sachchi sachchi batao</p>
+  <h2>Haider ke Saath<br>Quiz 😏</h2>
+
+  <div class="qb" id="qb1">
+    <p class="qq">"Pehle sorry kon kehta hai?" 🥺</p>
+    <div class="qo">
+      <button class="qbtn" onclick="ans(this,false,'q1')">Main 😇</button>
+      <button class="qbtn" onclick="ans(this,true,'q1')">Haider (secretly) 😏</button>
+      <button class="qbtn" onclick="ans(this,false,'q1')">Dono ek saath 😂</button>
+    </div>
+    <p class="qr" id="q1-r"></p>
+  </div>
+
+  <div class="qb" id="qb2">
+    <p class="qq">"Who loves more?" 💕</p>
+    <div class="qo">
+      <button class="qbtn" onclick="ans(this,true,'q2')">Main — obviously 😌</button>
+      <button class="qbtn" onclick="ans(this,false,'q2')">Haider 🤷</button>
+      <button class="qbtn" onclick="ans(this,false,'q2')">Equal hai 😅</button>
+    </div>
+    <p class="qr" id="q2-r"></p>
+  </div>
+
+  <div class="qb" id="qb3">
+    <p class="qq">"Sahiwal ka din tha...?" 🎓</p>
+    <div class="qo">
+      <button class="qbtn" onclick="ans(this,false,'q3')">Theek tha 😐</button>
+      <button class="qbtn" onclick="ans(this,false,'q3')">Thaka dene wala 😴</button>
+      <button class="qbtn" onclick="ans(this,true,'q3')">Sab se best ✨</button>
+    </div>
+    <p class="qr" id="q3-r"></p>
+  </div>
+
+  <div class="qb" id="qb4">
+    <p class="qq">"7 saal baad feeling kaisi hai?" 🌸</p>
+    <div class="qo">
+      <button class="qbtn" onclick="ans(this,false,'q4')">Same hai 😶</button>
+      <button class="qbtn" onclick="ans(this,false,'q4')">Thak gayi hoon 😂</button>
+      <button class="qbtn" onclick="ans(this,true,'q4')">Pehle se zyada pyaar 💖</button>
+    </div>
+    <p class="qr" id="q4-r"></p>
+  </div>
+
+  <div class="sw" id="sw">
+    <button class="sbtn" onclick="reveal()">Ek raaz hai… click karo 👀</button>
+    <p class="sr" id="sr">
+      Haider, main ne kabhi tumhe properly nahi bataya —<br>
+      lekin tum meri zindagi ka sab se accha hissa ho.<br>
+      <em>Hamesha raho. Please. 💖</em>
+    </p>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section id="final">
+  <p class="fq" id="fq">
+    "Koi special din nahi, koi reason nahi…<br>
+    <span>Haider, bas tum ho</span> —<br>
+    aur woh poori zindagi ke liye kaafi hai." 💖
+  </p>
+  <div class="fl" id="fl"></div>
+  <p class="fs" id="fs">— Aysha &nbsp;🌙&nbsp; hamesha tumhari</p>
+</section>
+
+<footer>made with ♡ by aysha &nbsp;·&nbsp; 7 saal aur counting 🌙</footer>
+
+<script>
+const cv=document.getElementById('sc'),cx=cv.getContext('2d');
+let st=[];
+function rsz(){cv.width=innerWidth;cv.height=innerHeight;}
+function ist(){st=Array.from({length:240},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.3+.15,ph:Math.random()*Math.PI*2,sp:Math.random()*.005+.001}));}
+function dst(t){cx.clearRect(0,0,cv.width,cv.height);st.forEach(s=>{const a=.2+.65*Math.abs(Math.sin(t*s.sp+s.ph));cx.beginPath();cx.arc(s.x,s.y,s.r,0,Math.PI*2);cx.fillStyle=`rgba(255,215,230,${a})`;cx.fill();});requestAnimationFrame(dst);}
+rsz();ist();requestAnimationFrame(dst);
+window.addEventListener('resize',()=>{rsz();ist();});
+
+const ob=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target,d=+(el.dataset.d||0);
+    setTimeout(()=>{el.id==='fl'?el.classList.add('vs'):el.classList.add('v');},d);
+    ob.unobserve(el);
+  });
+},{threshold:.12});
+
+document.querySelectorAll('.ti').forEach((el,i)=>{el.dataset.d=i*130;ob.observe(el);});
+document.querySelectorAll('.lc').forEach((el,i)=>{el.dataset.d=i*110;ob.observe(el);});
+document.querySelectorAll('.rc').forEach((el,i)=>{el.dataset.d=i*80;ob.observe(el);});
+document.querySelectorAll('.qb').forEach((el,i)=>{el.dataset.d=i*110;ob.observe(el);});
+['sw','fq','fl','fs'].forEach(id=>{const el=document.getElementById(id);if(el)ob.observe(el);});
+
+const qa={};
+const ok=['Sahi kaha! 💕 Tum jaante ho.','Bilkul! Yahi sach hai ✨','Haan haan, obviously 😌'];
+const no=['Nahi nahi… dobara socho 😏','Galat jawaab 🙃 Hint: dil se socho','Hmm… sure? 😌'];
+function ans(btn,isok,qid){
+  if(qa[qid])return;qa[qid]=true;
+  btn.closest('.qb').querySelectorAll('.qbtn').forEach(b=>b.style.pointerEvents='none');
+  btn.classList.add(isok?'ok':'no');
+  const r=document.getElementById(qid+'-r');
+  r.textContent=isok?ok[Math.floor(Math.random()*3)]:no[Math.floor(Math.random()*3)];
+  r.style.opacity='1';
+  if(isok)hrt(btn);
+}
+let sopen=false;
+function reveal(){if(sopen)return;sopen=true;document.getElementById('sr').classList.add('on');hrt(document.querySelector('.sbtn'));}
+const he=['❤️','💖','💕','🌸','✨','💫','🥺','🌙'];
+function hrt(o){const r=o.getBoundingClientRect();for(let i=0;i<10;i++){setTimeout(()=>{const h=document.createElement('div');h.className='hf';h.textContent=he[Math.floor(Math.random()*he.length)];h.style.left=(r.left+Math.random()*r.width)+'px';h.style.top=(r.top+scrollY)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),3000);},i*80);}}
+</script>
+</body>
+</html>
